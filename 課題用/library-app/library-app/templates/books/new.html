@@ -1,0 +1,30 @@
+<!-- フォームの作成 -->
+{% if is_edit %}
+<h1 class="mb-4">本情報の編集</h1>
+{% else %}
+<h1 class="mb-4">本の新規登録</h1>
+{% endif %}
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <!-- 登録する情報の入力 -->
+            {{ form.hidden_tag() }}
+            {{ form.title.label }}
+            {{ form.title(class="form-control mb-3") }}
+
+            {{ form.author.label }}
+            {{ form.author(class="form-control mb-3") }}
+
+            {{ form.genre.label }}
+            {{ form.genre(class="form-control mb-3") }}
+
+            {{ form.stock.label }}
+            {{ form.stock(class="form-control mb-3") }}
+
+            {{ form.submit(class="btn btn-primary") }}
+        </form>    
+    </div>
+</div>
+
+<a href="{{ url_for('books.book_list') }}" class="btn btn-secondary btn-sm mt-3">本一覧に戻る</a>

@@ -1,0 +1,26 @@
+<!-- 共通レイアウトを継承 -->
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- 表示 -->
+<h1 class="mb-4">本の一覧</h1>
+<a href="{{ url_for('books.new_book') }}" class="btn btn-primary mb-3">新規登録</a>
+<div class="book-grid">
+{% for book in books %}
+<div class="card mb-3">
+    <div class="card-body">
+    <p class="card-text"><strong>タイトル：</strong>{{ book.title }}</p>
+    <p class="card-text"><strong>筆者：</strong>{{ book.author }}</p>
+    <p class="card-text"><strong>ジャンル：</strong>{{ book.genre }}</p>
+    <p class="card-text"><strong>在庫数：</strong>{{ book.stock }}</p>
+
+    <a href="{{ url_for('books.edit_book', book_id=book.book_id) }}" class="btn btn-warning btn-sm">編集</a>
+
+    <form action="{{ url_for('books.delete_book', book_id=book.book_id) }}" method="POST">
+        <button type="submit" class="btn btn-danger btn-sm">削除</button>
+    </form>
+</div>
+</div>
+    {% endfor %}
+</div>
+{% endblock %}

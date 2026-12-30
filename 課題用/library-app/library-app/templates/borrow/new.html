@@ -1,0 +1,26 @@
+<!-- フォームの作成 -->
+<h1 class="mb-4">貸出登録</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+
+            {% if error %}
+                <p class="text-danger mb-3">{{ error }}</p>
+            {% endif %}
+
+            <!-- 登録する情報の入力 -->
+            {{ form.hidden_tag() }}
+
+            {{ form.user_id.label(class="form-label") }}
+            {{ form.user_id(class="form-select mb-3") }}
+
+            {{ form.book_id.label(class="form-label") }}
+            {{ form.book_id(class="form-select mb-3") }}
+
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+    </div>
+</div>
+
+<a href="{{ url_for('borrow.borrow_list') }}" class="btn btn-secondary btn-sm mt-3">貸出一覧に戻る</a>

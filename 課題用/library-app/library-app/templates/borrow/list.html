@@ -1,0 +1,25 @@
+<!-- 共通レイアウトを継承 -->
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- 表示 -->
+<h1 class="mb-4">貸出一覧</h1>
+<a href="{{ url_for('borrow.new_borrow') }}" class="btn btn-primary mb-3">貸出登録</a>
+
+<div class="borrow-grid">
+{% for item in borrow %}
+<div class="card mb-3">
+    <div class="card-body">
+    <p class="card-text"><strong>利用者ID：</strong>{{ item.user_id }}</p>
+    <p class="card-text"><strong>本のID：</strong>{{ item.book_id }}</p>
+    <p class="card-text"><strong>貸出日：</strong>{{ item.borrowed_date.strftime('%Y年%m月%d日') }}</p>
+    <p class="card-text"><strong>返却日：</strong>{{ item.returned_date | borrowed_status }}</p>
+    <form action="{{ url_for('borrow.return_borrow', borrow_id=item.borrows_id) }}" method="POST">
+        <button type="submit" class="btn btn-success btn-sm">返却</button>
+    </form>
+</div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

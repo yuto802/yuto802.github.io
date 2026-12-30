@@ -1,0 +1,239 @@
+
+/* ===== 全体 ===== */
+body {
+    margin: 0;
+    background: #f4f6fa;
+    color: #293449;
+    font-family: sans-serif;
+}
+
+/* ===== 左側メニュー ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    padding: 28px 18px;
+    background: #202d43 !important;
+    z-index: 1000;
+}
+
+.sidebar h1 {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #dce4f0;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #3b4b60;
+    color: white;
+}
+
+/* ===== 右側の本文 ===== */
+.main-content {
+    margin-left: 220px;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+.main-content h1,
+.main-content h2 {
+    color: #26364e;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* ===== 本・利用者・貸出一覧 ===== */
+.book-grid,
+.user-grid,
+.borrow-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.book-grid .card,
+.user-grid .card,
+.borrow-grid .card {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 45, 70, 0.07);
+}
+
+/* カード内の情報とボタン */
+.book-grid .card-body,
+.user-grid .card-body,
+.borrow-grid .card-body {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 18px 22px;
+    overflow-x: auto;
+}
+
+/* 情報の区切り */
+.book-grid .card-text,
+.user-grid .card-text,
+.borrow-grid .card-text {
+    display: inline-block;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 8px 14px;
+    color: #526078;
+    background: #f1f4f8;
+    border-radius: 6px;
+}
+
+.card-text strong {
+    color: #344b70;
+}
+
+/* 一覧内のボタン */
+.book-grid form,
+.user-grid form,
+.borrow-grid form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* ===== ホーム画面 ===== */
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.home-card {
+    display: block;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    color: #293449;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(30, 45, 70, 0.07);
+    transition: 0.2s;
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(30, 45, 70, 0.12);
+}
+
+.home-card h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.home-card p {
+    color: #68768a;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* ===== 登録・編集フォーム ===== */
+.main-content > .card {
+    width: 100%;
+    max-width: 700px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 45, 70, 0.07);
+}
+
+.main-content > .card .card-body {
+    padding: 28px;
+}
+
+.main-content form .form-control,
+.main-content form .form-select {
+    padding: 12px;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+}
+
+.main-content form .form-control:focus,
+.main-content form .form-select:focus {
+    border-color: #6685b5;
+    box-shadow: 0 0 0 3px rgba(102, 133, 181, 0.15);
+}
+
+/* ===== ボタン ===== */
+.main-content .btn {
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-weight: 500;
+}
+
+.main-content .btn-primary {
+    background: #344b70;
+    border-color: #344b70;
+}
+
+.main-content .btn-primary:hover {
+    background: #263a5b;
+    border-color: #263a5b;
+}
+
+.main-content .btn-warning {
+    background: #e6b85c;
+    border-color: #e6b85c;
+}
+
+.main-content .btn-danger {
+    background: #c75b62;
+    border-color: #c75b62;
+}
+
+.main-content .btn-success {
+    background: #438b76;
+    border-color: #438b76;
+}
+
+.main-content .btn-secondary {
+    background: #747f8d;
+    border-color: #747f8d;
+}
+
+/* ===== 画面が狭い場合 ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 170px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        margin-left: 170px;
+        padding: 20px;
+    }
+
+    .book-grid .card-body,
+    .user-grid .card-body,
+    .borrow-grid .card-body {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 500px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+}

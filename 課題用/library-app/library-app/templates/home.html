@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- ホーム画面 -->
+<h1 class="mb-4">図書管理システム</h1>
+<p class="mb-4">図書管理システムへようこそ。</p>
+
+<div class="home-grid">
+    <a href="{{ url_for('books.book_list') }}" class="home-card">
+        <h3>本の管理</h3>
+        <p>本の登録・編集・削除</p>
+    </a>
+
+    <a href="{{ url_for('users.user_list') }}" class="home-card">
+        <h3>利用者の管理</h3>
+        <p>利用者の登録・編集・削除</p>
+    </a>
+
+    <a href="{{ url_for('borrow.borrow_list') }}" class="home-card">
+        <h3>貸出・返却</h3>
+        <p>貸出状況の確認・返却処理</p>
+    </a>
+</div>
+{% endblock %}
